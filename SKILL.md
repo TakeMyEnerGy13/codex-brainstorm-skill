@@ -273,7 +273,8 @@ Plan quality rules:
 - Include a concrete test plan for every executor handoff. If automated tests are not appropriate, explicitly justify why and provide manual verification.
 - If frontend behavior is in scope, include frontend verification proportional to risk as a task, acceptance criterion, or both: component/unit test, browser smoke, Playwright check, API-from-UI check, responsive/accessibility check, or explicit Phase 2 deferral. Do not mention frontend tests only in the tech stack. Do not write "if time" for in-scope frontend verification; either make it required or move it to Phase 2.
 - Write test cases at assertion level: setup, exact mock/stub target when relevant, action, expected calls with key argument paths, expected response/state, and important negative cases.
-- For each non-trivial behavior task, include at least one task-local assertion-level check. It may be a full test case, a curl/request expectation, a browser interaction expectation, or a CLI output expectation, but it must specify setup, action, and expected result.
+- For each non-trivial behavior task, include at least one task-local assertion-level check. It may be a full test case, a curl/request expectation, a browser interaction expectation, or a CLI output expectation, but it must specify setup, action, and expected result. "Tests pass" is not an assertion; "POST /tasks returns 201 with generated id and createdAt" is.
+- For ML, data pipeline, ranking, scoring, classification, or research tasks, include a calibration/measurement task in Phase 1: gold-sample annotation or fixture set, baseline metric, precision/recall or task-appropriate quality measure, threshold tuning when relevant, and a command/notebook/manual check that reports the metric. Do not ship scoring or classification behavior without a measurement step in the plan.
 - For mocks, specify the exact patch/interception target as imported by the system under test, not just the external library name. If the exact import path is unknown, mark it as unverified and state how to verify it.
 - Use TDD sequencing when the codebase has tests or the risk justifies it: failing test, implementation, verification.
 - Flag interactive, network-dependent, or version-sensitive commands. Provide non-interactive alternatives or mark the command as requiring manual execution. Examples: prefer `npm create vite@latest my-app -- --template react-ts` over an interactive `npm create vite`; avoid `npx prisma migrate dev` in unattended handoffs unless the prompt says it is interactive/manual, and use a non-interactive migration command where the project supports it.
@@ -315,6 +316,8 @@ Before presenting the plan:
 25. Check that contract snippets cover main internal boundaries, not only external providers.
 26. Check that generated/derived entities have a clear persistence relationship or are explicitly returned as unpersisted suggestions.
 27. Check that chunked execution prompts map to vertical task IDs and do not recreate horizontal layer chunks.
+28. Check that domain-specific verification is present: frontend smoke or component/browser check for UI tasks, integration or contract check for API tasks, and calibration/measurement loop for ML/data/scoring/classification tasks.
+29. Check that no task uses "tests pass" or equivalent generic wording as its only assertion.
 
 ### Execution Handoff
 
