@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Brainstorm"
+  short_description: "Design-first planning for coding tasks"
+  default_prompt: "Use $codex-brainstorm to clarify requirements, compare approaches, approve a design, and create an execution-ready plan before implementation."
